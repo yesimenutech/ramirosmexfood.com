@@ -3,65 +3,79 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ramiro's Mexican Food</title>
-    <meta name="description" content="Authentic Mexican Food, Tacos, Burritos, and more. Order online for pickup or vd">
+    <title>Ramiro's Mexican Food | Authentic Flavor in Montclair, CA</title>
+    <meta name="description" content="Authentic Mexican Food, Tacos, Burritos, and more in Montclair, CA. Order online for pickup or delivery.">
     <link rel="icon" id="favicon" type="image/png" href="https://res.cloudinary.com/dzklt0a5u/image/upload/f_auto,q_auto:eco,dpr_auto,w_250/v1793638389/RamirosLOGO_ppn9lc.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Rye&family=Fredoka:wght@400;600;700&family=Outfit:wght@300;400;600;800&family=Alkalami&display=swap" rel="stylesheet">
-    
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
     <style>
         :root {
-            /* Branding Colors */
-            --color-cream: #FDFaf2;
-            --color-red: #D32F2F;
-            --color-red-hover: #b71c1c;
-            --color-green: #2A9D8F;
-            --color-green-hover: #21867a;
-            --color-yellow: #F4A261;
-            --color-yellow-deep: #E76F51;
-            --color-text-dark: #2c2927;
-            --color-text-muted: #5e5a57;
-            --color-white: #ffffff;
-            --color-brown: #6b4226;
-            
+            /* Neo-Taquería Modern Palette */
+            --bg-dark: #0E0D0C;
+            --bg-dark-elevated: #171513;
+            --bg-dark-card: #1F1C19;
+            --bg-cream: #FBF6EE;
+            --bg-cream-alt: #F3EAD9;
+            --bg-white: #FFFFFF;
+
+            --accent-red: #E02F24;
+            --accent-red-bright: #FF4632;
+            --accent-gold: #FFB703;
+            --accent-gold-soft: rgba(255, 183, 3, 0.14);
+            --accent-teal: #0F766E;
+            --accent-teal-bright: #14B8A6;
+
+            --text-dark: #151312;
+            --text-muted: #5C554F;
+            --text-light: #FAF6F0;
+            --text-light-muted: #B6ADA5;
+
+            --border-dark: rgba(255, 255, 255, 0.10);
+            --border-light: rgba(21, 19, 18, 0.10);
+
             /* Typography */
-            --font-display: 'Rye', 'Fredoka', cursive, serif;
-            --font-heading: 'Alkalami', 'Fredoka', cursive, serif;
+            --font-display: 'Bricolage Grotesque', sans-serif;
             --font-body: 'Outfit', sans-serif;
-            
-            /* UI Elements */
-            --radius-sm: 8px;
-            --radius-md: 16px;
-            --radius-lg: 32px;
-            --radius-pill: 50px;
-            --shadow-sm: 0 4px 6px rgba(44, 41, 39, 0.05);
-            --shadow-md: 0 10px 30px rgba(44, 41, 39, 0.08);
-            --shadow-hover: 0 15px 35px rgba(211, 47, 47, 0.15);
-            
-            /* Layout */
-            --section-pad: 100px 0;
-            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+            /* Geometry & Motion */
+            --radius-sm: 12px;
+            --radius-md: 20px;
+            --radius-lg: 28px;
+            --radius-pill: 999px;
+
+            --shadow-soft: 0 12px 32px rgba(14, 13, 12, 0.08);
+            --shadow-elevated: 0 24px 60px rgba(14, 13, 12, 0.16);
+            --shadow-glow-red: 0 14px 34px rgba(224, 47, 36, 0.42);
+            --shadow-glow-gold: 0 14px 32px rgba(255, 183, 3, 0.28);
+
+            --ease: cubic-bezier(0.22, 1, 0.36, 1);
+            --section-pad: 112px 0;
         }
 
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        
-        html { scroll-behavior: smooth; font-size: 16px; }
-        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
         body {
             font-family: var(--font-body);
-            color: var(--color-text-dark);
-            background-color: var(--color-cream);
-            line-height: 1.7;
+            color: var(--text-dark);
+            background-color: var(--bg-cream);
+            line-height: 1.65;
             overflow-x: hidden;
-            background-image: 
-                radial-gradient(circle at 20% 30%, rgba(244, 162, 97, 0.06) 0%, transparent 40%),
-                radial-gradient(circle at 80% 70%, rgba(42, 157, 143, 0.05) 0%, transparent 40%),
-                url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23f4a261' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            -webkit-font-smoothing: antialiased;
         }
 
         .container {
-            max-width: 1200px;
+            max-width: 1240px;
             margin: 0 auto;
             padding: 0 24px;
         }
@@ -70,138 +84,167 @@
         a { text-decoration: none; color: inherit; }
         ul { list-style: none; }
 
-        /* Typography System */
         h1, h2, h3, h4, .font-display {
             font-family: var(--font-display);
-            color: var(--color-text-dark);
-            line-height: 1.15;
-            letter-spacing: 0.5px;
+            line-height: 1.05;
+            letter-spacing: -0.025em;
         }
 
-        /* ====== DECORATIVE ELEMENTS ====== */
-        .papel-picado {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 6px;
-            padding: 10px 0;
-            opacity: 0.9;
-        }
-        .papel-picado span {
-            width: 14px;
-            height: 14px;
-            border-radius: 2px;
-            display: inline-block;
-            transform: rotate(45deg);
-        }
-        .papel-picado span:nth-child(odd) { background: var(--color-red); }
-        .papel-picado span:nth-child(even) { background: var(--color-green); }
-        .papel-picado span:nth-child(3n) { background: var(--color-yellow); }
-
-        .zigzag-divider {
-            height: 24px;
-            background-image: 
-                linear-gradient(135deg, var(--color-red) 25%, transparent 25%),
-                linear-gradient(225deg, var(--color-red) 25%, transparent 25%);
-            background-size: 24px 24px;
-            background-position: 0 0;
-            margin: 0;
+        /* Subtle Grain Texture for Dark Surfaces */
+        .grain-overlay::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 0);
+            background-size: 22px 22px;
+            pointer-events: none;
+            z-index: 0;
         }
 
-        /* ====== NAVBAR ====== */
+        /* Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.75s var(--ease), transform 0.75s var(--ease);
+        }
+
+        .reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ====== FLOATING GLASS NAVBAR ====== */
         .navbar {
             position: fixed;
-            top: 0; left: 0; right: 0;
-            background-color: rgba(253, 250, 242, 0.96);
-            backdrop-filter: blur(10px);
+            top: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 32px);
+            max-width: 1240px;
+            background: rgba(14, 13, 12, 0.72);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: var(--radius-pill);
             z-index: 1000;
-            padding: 8px 0;
-            box-shadow: 0 4px 20px rgba(107, 66, 38, 0.1);
-            transition: var(--transition);
-            border-bottom: 3px solid var(--color-yellow);
+            padding: 10px 26px;
+            transition: all 0.35s var(--ease);
+            box-shadow: 0 12px 36px rgba(0, 0, 0, 0.25);
+        }
+
+        .navbar.scrolled {
+            top: 10px;
+            background: rgba(14, 13, 12, 0.92);
+            border-color: rgba(255, 183, 3, 0.24);
+            padding: 8px 24px;
         }
 
         .nav-container {
             display: flex;
             justify-content: space-between;
             align-items: center;
+            width: 100%;
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
         }
 
         .navbar-brand img {
-            height: 64px;
+            height: 54px;
             width: auto;
-            transition: var(--transition);
+            filter: drop-shadow(0 2px 10px rgba(255, 255, 255, 0.32));
+            transition: transform 0.3s var(--ease);
         }
 
-        .navbar-brand:hover img { transform: scale(1.05) rotate(-2deg); }
+        .navbar-brand:hover img {
+            transform: scale(1.06) rotate(-2deg);
+        }
 
         .nav-menu {
             display: flex;
             align-items: center;
-            gap: 30px;
+            gap: 32px;
         }
 
         .nav-link {
-            font-size: 16px;
-            font-weight: 600;
-            color: var(--color-text-dark);
-            transition: var(--transition);
+            font-size: 14.5px;
+            font-weight: 500;
+            color: var(--text-light);
+            transition: color 0.25s ease;
             position: relative;
-            font-family: var(--font-body);
-            letter-spacing: 0.3px;
+            letter-spacing: 0.02em;
         }
 
         .nav-link::after {
             content: '';
             position: absolute;
-            bottom: -4px; left: 0;
-            width: 0; height: 3px;
-            background-color: var(--color-red);
-            transition: var(--transition);
+            bottom: -6px;
+            left: 50%;
+            transform: translateX(-50%) scaleX(0);
+            width: 100%;
+            height: 2px;
+            background: var(--accent-gold);
             border-radius: 2px;
+            transition: transform 0.28s var(--ease);
         }
 
-        .nav-link:hover { color: var(--color-red); }
-        .nav-link:hover::after { width: 100%; }
+        .nav-link:hover {
+            color: var(--accent-gold);
+        }
+
+        .nav-link:hover::after {
+            transform: translateX(-50%) scaleX(1);
+        }
 
         .lang-switch {
             display: flex;
             align-items: center;
             gap: 4px;
-            background: var(--color-white);
+            background: rgba(255, 255, 255, 0.08);
             padding: 4px;
             border-radius: var(--radius-pill);
-            box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
-            border: 2px solid var(--color-yellow);
+            border: 1px solid rgba(255, 255, 255, 0.14);
         }
 
         .lang-btn {
             cursor: pointer;
             font-weight: 700;
-            font-size: 13px;
-            color: var(--color-text-muted);
-            transition: var(--transition);
-            padding: 4px 10px;
+            font-size: 12px;
+            color: var(--text-light-muted);
+            transition: all 0.25s ease;
+            padding: 5px 12px;
             border-radius: var(--radius-pill);
+            letter-spacing: 0.05em;
+            user-select: none;
         }
 
+        .lang-btn:hover { color: var(--bg-white); }
+
         .lang-btn.active {
-            background: var(--color-red);
-            color: var(--color-white);
+            background: var(--accent-gold);
+            color: var(--bg-dark);
         }
 
         .navbar-toggler {
             display: none;
             flex-direction: column;
-            gap: 6px;
-            background: none; border: none; cursor: pointer;
+            gap: 5px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 10px;
+            cursor: pointer;
+            padding: 10px;
         }
 
         .navbar-toggler span {
-            width: 30px; height: 3px;
-            background-color: var(--color-text-dark);
+            width: 22px;
+            height: 2px;
+            background-color: var(--bg-white);
             border-radius: 2px;
-            transition: var(--transition);
+            transition: all 0.3s ease;
         }
 
         /* ====== BUTTONS ====== */
@@ -210,15 +253,15 @@
             align-items: center;
             justify-content: center;
             gap: 10px;
-            padding: 14px 32px;
+            padding: 16px 34px;
             font-size: 16px;
             font-weight: 700;
             border-radius: var(--radius-pill);
-            transition: var(--transition);
+            transition: all 0.32s var(--ease);
             cursor: pointer;
             border: none;
             font-family: var(--font-body);
-            letter-spacing: 0.3px;
+            letter-spacing: 0.015em;
             position: relative;
             overflow: hidden;
         }
@@ -226,183 +269,317 @@
         .btn::before {
             content: '';
             position: absolute;
-            top: 0; left: -100%;
-            width: 100%; height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
-            transition: left 0.5s ease;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+            transition: left 0.55s ease;
         }
+
         .btn:hover::before { left: 100%; }
 
         .btn-filled {
-            background-color: var(--color-red);
-            color: var(--color-white);
-            box-shadow: 0 6px 18px rgba(211, 47, 47, 0.35);
+            background: linear-gradient(135deg, var(--accent-red) 0%, var(--accent-red-bright) 100%);
+            color: var(--bg-white);
+            box-shadow: var(--shadow-glow-red);
         }
 
         .btn-filled:hover {
-            background-color: var(--color-green);
-            transform: translateY(-3px);
-            box-shadow: 0 8px 22px rgba(42, 157, 143, 0.45);
-            color: var(--color-white);
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 20px 42px rgba(224, 47, 36, 0.56);
         }
 
         .btn-outline {
-            background-color: transparent;
-            color: var(--color-text-dark);
-            border: 2px solid var(--color-text-dark);
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            color: var(--bg-white);
+            border: 1.5px solid rgba(255, 255, 255, 0.36);
         }
 
         .btn-outline:hover {
-            background-color: var(--color-text-dark);
-            color: var(--color-white);
+            background: var(--bg-white);
+            color: var(--bg-dark);
+            border-color: var(--bg-white);
             transform: translateY(-3px);
         }
 
-        /* ====== HERO ====== */
+        /* ====== HERO SECTION (EDITORIAL ASYMMETRIC) ====== */
         .hero {
             position: relative;
             min-height: 100vh;
             display: flex;
-            align-items: center;
-            padding-top: 80px;
+            align-items: flex-end;
+            padding: 140px 0 84px;
             overflow: hidden;
+            background-color: var(--bg-dark);
             background-image: url('https://res.cloudinary.com/dzklt0a5u/image/upload/f_auto,q_auto,w_1920/v1793638490/unnamed_1_lywrci.webp');
             background-size: cover;
             background-position: center;
-            background-attachment: fixed;
         }
 
         .hero-overlay {
             position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: linear-gradient(135deg, rgba(253, 250, 242, 0.88) 0%, rgba(253, 250, 242, 0.15) 100%);
+            inset: 0;
+            background:
+                linear-gradient(90deg, rgba(14, 13, 12, 0.90) 0%, rgba(14, 13, 12, 0.62) 52%, rgba(14, 13, 12, 0.28) 100%),
+                linear-gradient(180deg, rgba(14, 13, 12, 0.55) 0%, rgba(14, 13, 12, 0.15) 40%, rgba(14, 13, 12, 0.92) 100%);
             z-index: 1;
         }
 
         .hero-grid {
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            gap: 40px;
             position: relative;
             z-index: 2;
             width: 100%;
+            display: grid;
+            grid-template-columns: 1.35fr 0.65fr;
+            gap: 40px;
+            align-items: flex-end;
         }
 
         .hero-content {
-            padding: 0;
-            max-width: 820px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
+            max-width: 740px;
         }
 
-        .badge {
+        .hero-eyebrow {
             display: inline-flex;
             align-items: center;
-            gap: 8px;
-            background: var(--color-yellow);
-            color: var(--color-text-dark);
-            padding: 8px 20px;
+            gap: 10px;
+            background: rgba(255, 183, 3, 0.14);
+            backdrop-filter: blur(12px);
+            color: var(--accent-gold);
+            padding: 8px 18px;
             border-radius: var(--radius-pill);
             font-weight: 700;
-            font-size: 14px;
+            font-size: 12.5px;
             margin-bottom: 24px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-            border: 2px dashed var(--color-brown);
+            border: 1px solid rgba(255, 183, 3, 0.42);
             text-transform: uppercase;
-            letter-spacing: 1px;
+            letter-spacing: 0.14em;
+        }
+
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #22C55E;
+            box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
+            70% { box-shadow: 0 0 0 8px rgba(34, 197, 94, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
         }
 
         .hero-title {
-            font-size: clamp(3.2rem, 6vw, 5.5rem);
-            margin-bottom: 20px;
-            color: var(--color-text-dark);
-            text-shadow: 0 3px 20px rgba(255,255,255,0.9);
+            font-size: clamp(3.4rem, 7.6vw, 6.4rem);
+            font-weight: 800;
+            color: var(--bg-white);
+            line-height: 0.96;
+            margin-bottom: 24px;
+            text-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
         }
-        
-        .hero-title .brand-name { color: var(--color-red); display: inline-block; }
-        .hero-title .brand-name::after {
-            content: '';
+
+        .hero-title .brand-name {
+            color: var(--accent-gold);
+            display: inline-block;
+            position: relative;
+        }
+
+        .hero-title .brand-sub {
             display: block;
-            height: 6px;
-            margin-top: 4px;
-            background: repeating-linear-gradient(90deg, var(--color-green) 0 12px, var(--color-yellow) 12px 24px, var(--color-red) 24px 36px);
-            border-radius: 3px;
+            color: var(--bg-white);
         }
 
         .hero-subtitle {
-            font-size: 1.25rem;
-            color: var(--color-text-dark);
-            margin-bottom: 32px;
-            max-width: 100%;
-            text-shadow: 0 1px 10px rgba(255,255,255,0.9);
-            font-weight: 500;
+            font-size: clamp(1.06rem, 1.8vw, 1.24rem);
+            color: rgba(250, 246, 240, 0.88);
+            margin-bottom: 36px;
+            max-width: 580px;
+            font-weight: 400;
+            line-height: 1.65;
         }
 
         .hero-actions {
             display: flex;
-            gap: 16px;
+            gap: 14px;
             flex-wrap: wrap;
-            justify-content: center;
+        }
+
+        /* Floating Glass Highlight Card in Hero */
+        .hero-highlight-card {
+            justify-self: end;
+            background: rgba(23, 21, 19, 0.76);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: var(--radius-md);
+            padding: 24px 26px;
+            color: var(--text-light);
+            max-width: 310px;
+            width: 100%;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+        }
+
+        .hero-card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+        }
+
+        .hero-rating-num {
+            font-family: var(--font-display);
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--accent-gold);
+            line-height: 1;
+        }
+
+        .hero-stars {
+            display: flex;
+            gap: 2px;
+            color: var(--accent-gold);
+            margin-bottom: 4px;
+        }
+
+        .hero-stars svg { width: 15px; height: 15px; fill: currentColor; }
+
+        .hero-rating-label {
+            font-size: 12px;
+            color: var(--text-light-muted);
+            font-weight: 500;
+        }
+
+        .hero-card-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            font-size: 13.5px;
+            color: rgba(250, 246, 240, 0.9);
+        }
+
+        .hero-card-meta-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .hero-card-meta-row svg {
+            width: 16px;
+            height: 16px;
+            fill: var(--accent-gold);
+            flex-shrink: 0;
+        }
+
+        /* ====== KINETIC MARQUEE RIBBON ====== */
+        .marquee-ribbon {
+            background: var(--accent-gold);
+            color: var(--bg-dark);
+            padding: 15px 0;
+            overflow: hidden;
+            border-top: 2px solid var(--bg-dark);
+            border-bottom: 2px solid var(--bg-dark);
+            position: relative;
+            z-index: 3;
+        }
+
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            animation: marqueeScroll 28s linear infinite;
+        }
+
+        .marquee-group {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            padding-right: 32px;
+        }
+
+        .marquee-item {
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 1.05rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .marquee-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--accent-red);
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        @keyframes marqueeScroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
         }
 
         /* ====== SECTION HEADERS ====== */
         .section-header {
             text-align: center;
-            margin-bottom: 60px;
+            margin-bottom: 64px;
             position: relative;
+            z-index: 1;
         }
 
         .section-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
             font-family: var(--font-body);
-            color: var(--color-green);
-            font-size: 1rem;
-            letter-spacing: 3px;
+            color: var(--accent-red);
+            background: rgba(224, 47, 36, 0.10);
+            border: 1px solid rgba(224, 47, 36, 0.20);
+            padding: 6px 16px;
+            border-radius: var(--radius-pill);
+            font-size: 0.8rem;
+            letter-spacing: 0.14em;
             text-transform: uppercase;
-            display: block;
-            margin-bottom: 10px;
+            margin-bottom: 16px;
             font-weight: 700;
         }
 
         .section-title {
-            font-size: clamp(2rem, 4vw, 3.2rem);
+            font-size: clamp(2.2rem, 4.5vw, 3.6rem);
+            font-weight: 800;
+            color: var(--text-dark);
+        }
+
+        /* ====== ABOUT SECTION (EDITORIAL BENTO) ====== */
+        .about-section {
+            padding: var(--section-pad);
+            background-color: var(--bg-cream);
             position: relative;
-            display: inline-block;
-            color: var(--color-brown);
+            overflow: hidden;
         }
 
-        .section-title::after {
+        .about-section::after {
             content: '';
             position: absolute;
-            bottom: -15px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 80px;
-            height: 4px;
-            background: linear-gradient(90deg, var(--color-red), var(--color-yellow), var(--color-green));
-            border-radius: 2px;
-        }
-
-        /* ====== ABOUT ====== */
-        .about-section { padding: var(--section-pad); position: relative; }
-
-        .about-section::before {
-            content: '';
-            position: absolute;
-            top: 40px; right: 0;
-            width: 200px; height: 200px;
-            background: radial-gradient(circle, rgba(244, 162, 97, 0.15) 0%, transparent 70%);
-            border-radius: 50%;
-            z-index: 0;
+            bottom: -140px;
+            right: -120px;
+            width: 440px;
+            height: 440px;
+            background: radial-gradient(circle, rgba(255, 183, 3, 0.18) 0%, transparent 70%);
+            pointer-events: none;
         }
 
         .about-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 60px;
+            grid-template-columns: 1fr 1.05fr;
+            gap: 72px;
             align-items: center;
             position: relative;
             z-index: 1;
@@ -413,136 +590,374 @@
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 20px;
+            align-items: start;
         }
 
         .about-visual::before {
             content: '';
             position: absolute;
-            inset: -15px;
-            border: 3px dashed var(--color-yellow);
+            inset: 28px 18px -18px -18px;
+            border: 2px solid var(--accent-gold);
             border-radius: var(--radius-lg);
             z-index: -1;
-            opacity: 0.5;
         }
 
-        .about-img {
+        .about-img-wrap {
             border-radius: var(--radius-md);
-            box-shadow: var(--shadow-md);
-            width: 100%;
-            height: 300px;
-            object-fit: cover;
-            border: 4px solid var(--color-white);
-            transition: var(--transition);
-        }
-
-        .about-img:hover { transform: rotate(-2deg) scale(1.02); }
-        
-        .about-img:nth-child(2) { margin-top: 40px; }
-        .about-img:nth-child(2):hover { transform: rotate(2deg) scale(1.02); }
-
-        .about-content h2 { margin-bottom: 24px; }
-        .about-content p {
-            margin-bottom: 16px;
-            color: var(--color-text-muted);
-            font-size: 1.08rem;
-        }
-
-        /* ====== GALLERY ====== */
-        .gallery-section { 
-            padding: var(--section-pad);
-            background-color: var(--color-white);
+            overflow: hidden;
+            box-shadow: var(--shadow-elevated);
+            background: var(--bg-dark);
             position: relative;
         }
 
-        .gallery-section::before {
+        .about-img-wrap:nth-child(2) {
+            margin-top: 48px;
+        }
+
+        .about-img {
+            width: 100%;
+            height: 360px;
+            object-fit: cover;
+            transition: transform 0.65s var(--ease);
+        }
+
+        .about-img-wrap:hover .about-img {
+            transform: scale(1.06);
+        }
+
+        .about-stamp {
+            position: absolute;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--bg-dark);
+            color: var(--accent-gold);
+            padding: 12px 22px;
+            border-radius: var(--radius-pill);
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 0.9rem;
+            letter-spacing: 0.04em;
+            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.28);
+            border: 2px solid var(--accent-gold);
+            white-space: nowrap;
+            z-index: 3;
+        }
+
+        .about-content .section-title {
+            text-align: left;
+            margin-bottom: 22px;
+        }
+
+        .about-lead {
+            font-size: 1.18rem;
+            font-weight: 500;
+            color: var(--text-dark);
+            line-height: 1.65;
+            margin-bottom: 18px;
+        }
+
+        .about-content p:not(.about-lead) {
+            color: var(--text-muted);
+            font-size: 1.03rem;
+            line-height: 1.75;
+            margin-bottom: 16px;
+        }
+
+        .about-pillars {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin-top: 30px;
+            padding-top: 28px;
+            border-top: 1px solid var(--border-light);
+        }
+
+        .pillar-item {
+            background: var(--bg-white);
+            padding: 16px 14px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-light);
+            transition: transform 0.28s var(--ease), border-color 0.28s ease;
+        }
+
+        .pillar-item:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent-red);
+        }
+
+        .pillar-num {
+            font-family: var(--font-display);
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--accent-red);
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .pillar-label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            line-height: 1.3;
+        }
+
+        /* ====== GALLERY SECTION (BENTO + LIGHTBOX) ====== */
+        .gallery-section {
+            padding: var(--section-pad);
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gallery-section::after {
             content: '';
             position: absolute;
-            top: 0; left: 0; right: 0;
-            height: 8px;
-            background: repeating-linear-gradient(90deg, var(--color-red) 0 40px, var(--color-green) 40px 80px, var(--color-yellow) 80px 120px);
+            top: -120px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 680px;
+            height: 360px;
+            background: radial-gradient(circle, rgba(224, 47, 36, 0.16) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .gallery-section .section-tag {
+            color: var(--accent-gold);
+            background: var(--accent-gold-soft);
+            border-color: rgba(255, 183, 3, 0.30);
+        }
+
+        .gallery-section .section-title {
+            color: var(--bg-white);
         }
 
         .gallery-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            grid-template-columns: repeat(4, 1fr);
+            grid-auto-rows: 240px;
             gap: 18px;
+            position: relative;
+            z-index: 1;
         }
 
         .gallery-item {
             position: relative;
             border-radius: var(--radius-md);
             overflow: hidden;
-            aspect-ratio: 1;
-            box-shadow: var(--shadow-sm);
-            border: 4px solid var(--color-white);
-            transition: var(--transition);
+            background: var(--bg-dark-card);
+            border: 1px solid rgba(255, 255, 255, 0.10);
+            cursor: pointer;
+            transition: transform 0.4s var(--ease), border-color 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        /* Editorial Bento Spans on Desktop */
+        .gallery-item:nth-child(1) {
+            grid-column: span 2;
+            grid-row: span 2;
+        }
+
+        .gallery-item:nth-child(6) {
+            grid-column: span 2;
+        }
+
+        .gallery-item:nth-child(9) {
+            grid-column: span 2;
+        }
+
+        .gallery-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.65s var(--ease);
         }
 
         .gallery-item::after {
-            content: '';
+            content: '+';
             position: absolute;
-            inset: 0;
-            background: linear-gradient(180deg, transparent 60%, rgba(211, 47, 47, 0.3));
+            right: 16px;
+            bottom: 16px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(14, 13, 12, 0.78);
+            backdrop-filter: blur(8px);
+            color: var(--accent-gold);
+            border: 1px solid rgba(255, 183, 3, 0.45);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            font-weight: 400;
             opacity: 0;
-            transition: var(--transition);
+            transform: scale(0.8);
+            transition: all 0.32s var(--ease);
+            pointer-events: none;
         }
 
         .gallery-item:hover {
-            transform: translateY(-6px);
-            box-shadow: var(--shadow-hover);
-            border-color: var(--color-yellow);
-        }
-        .gallery-item:hover::after { opacity: 1; }
-
-        .gallery-img {
-            width: 100%; height: 100%;
-            object-fit: cover;
-            transition: transform 0.5s ease;
+            transform: translateY(-5px);
+            border-color: var(--accent-gold);
+            box-shadow: var(--shadow-glow-gold);
         }
 
-        .gallery-item:hover .gallery-img { transform: scale(1.12); }
+        .gallery-item:hover .gallery-img {
+            transform: scale(1.08);
+        }
 
-        /* ====== REVIEWS ====== */
+        .gallery-item:hover::after {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* Lightbox Modal */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(10, 9, 8, 0.94);
+            backdrop-filter: blur(14px);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .lightbox.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .lightbox-img {
+            max-width: 90vw;
+            max-height: 82vh;
+            border-radius: var(--radius-md);
+            box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            object-fit: contain;
+            transform: scale(0.95);
+            transition: transform 0.35s var(--ease);
+        }
+
+        .lightbox.open .lightbox-img {
+            transform: scale(1);
+        }
+
+        .lightbox-btn {
+            position: absolute;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.10);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            color: var(--bg-white);
+            font-size: 24px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.25s ease;
+        }
+
+        .lightbox-btn:hover {
+            background: var(--accent-gold);
+            color: var(--bg-dark);
+            border-color: var(--accent-gold);
+        }
+
+        .lightbox-close { top: 24px; right: 24px; }
+        .lightbox-prev { left: 24px; top: 50%; transform: translateY(-50%); }
+        .lightbox-next { right: 24px; top: 50%; transform: translateY(-50%); }
+
+        /* ====== REVIEWS SECTION ====== */
         .reviews-section {
             padding: var(--section-pad);
-            background-color: var(--color-cream);
+            background-color: var(--bg-cream);
             overflow: hidden;
             position: relative;
+        }
+
+        .reviews-header-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 24px;
+            margin-bottom: 52px;
+            flex-wrap: wrap;
+        }
+
+        .reviews-header-bar .section-header {
+            text-align: left;
+            margin-bottom: 0;
+        }
+
+        .google-summary-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 14px;
+            background: var(--bg-white);
+            padding: 14px 22px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-light);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .google-summary-pill svg.g-logo {
+            width: 28px;
+            height: 28px;
+        }
+
+        .google-summary-score {
+            font-family: var(--font-display);
+            font-size: 1.45rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            line-height: 1.1;
+        }
+
+        .google-summary-sub {
+            font-size: 12.5px;
+            color: var(--text-muted);
+            font-weight: 500;
         }
 
         .reviews-slider-container {
             width: 100%;
             overflow: hidden;
-            padding: 20px 0;
+            padding: 14px 0 24px;
             position: relative;
         }
-        
+
         .reviews-slider-container::before,
         .reviews-slider-container::after {
             content: "";
             position: absolute;
             top: 0;
-            width: 100px;
+            width: 120px;
             height: 100%;
             z-index: 2;
             pointer-events: none;
         }
-        
+
         .reviews-slider-container::before {
             left: 0;
-            background: linear-gradient(to right, var(--color-cream), transparent);
+            background: linear-gradient(to right, var(--bg-cream), transparent);
         }
-        
+
         .reviews-slider-container::after {
             right: 0;
-            background: linear-gradient(to left, var(--color-cream), transparent);
+            background: linear-gradient(to left, var(--bg-cream), transparent);
         }
 
         .reviews-track {
             display: flex;
             gap: 24px;
             width: max-content;
-            animation: scrollCarousel 45s linear infinite;
+            animation: scrollCarousel 48s linear infinite;
         }
 
         .reviews-track:hover {
@@ -555,23 +970,24 @@
         }
 
         .review-card {
-            min-width: 350px;
-            max-width: 350px;
-            background: var(--color-white);
-            padding: 24px;
-            border-radius: 12px;
-            box-shadow: 0 2px 8px rgba(107, 66, 38, 0.1);
+            min-width: 360px;
+            max-width: 360px;
+            background: var(--bg-white);
+            padding: 28px;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-soft);
             display: flex;
             flex-direction: column;
             gap: 16px;
-            border: 1px solid #f0e6d8;
-            border-top: 4px solid var(--color-yellow);
-            transition: var(--transition);
+            border: 1px solid var(--border-light);
+            position: relative;
+            transition: transform 0.32s var(--ease), box-shadow 0.32s ease, border-color 0.32s ease;
         }
 
         .review-card:hover {
-            box-shadow: 0 8px 24px rgba(107, 66, 38, 0.15);
-            transform: translateY(-4px);
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-elevated);
+            border-color: var(--accent-gold);
         }
 
         .review-header {
@@ -582,43 +998,42 @@
         }
 
         .author-avatar {
-            width: 42px; height: 42px;
+            width: 44px;
+            height: 44px;
             border-radius: 50%;
-            display: flex; align-items: center; justify-content: center;
-            font-family: Arial, sans-serif;
-            color: var(--color-white);
-            font-size: 1.2rem;
-            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--bg-white);
+            font-size: 1.05rem;
+            font-weight: 700;
             flex-shrink: 0;
-            border: 2px solid var(--color-white);
-            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
         }
 
         .author-info {
             display: flex;
             flex-direction: column;
-            line-height: 1.2;
+            line-height: 1.25;
         }
 
         .author-info h4 {
-            font-size: 14px;
-            margin: 0;
-            color: #3c4043;
-            font-weight: 600;
+            font-size: 15px;
+            font-weight: 700;
             font-family: var(--font-body);
+            color: var(--text-dark);
         }
 
         .author-meta {
             font-size: 12px;
-            color: #70757a;
+            color: var(--text-muted);
             display: flex;
             align-items: center;
             gap: 4px;
             margin-top: 2px;
         }
-        
+
         .local-guide-icon {
-            color: #ff9800; 
+            color: var(--accent-gold);
             font-size: 12px;
         }
 
@@ -631,205 +1046,286 @@
         }
 
         .review-stars {
-            color: #fbbc04;
+            color: var(--accent-gold);
             display: flex;
-            gap: 1px;
-            align-items: center;
+            gap: 2px;
         }
 
-        .review-stars svg { width: 15px; height: 15px; fill: currentColor; }
+        .review-stars svg { width: 16px; height: 16px; fill: currentColor; }
 
         .review-text {
-            font-size: 14px;
-            color: #202124;
-            line-height: 1.55;
+            font-size: 14.5px;
+            color: var(--text-dark);
+            line-height: 1.65;
             flex-grow: 1;
-            font-family: var(--font-body);
             display: -webkit-box;
             -webkit-line-clamp: 5;
             -webkit-box-orient: vertical;
             overflow: hidden;
-            text-overflow: ellipsis;
         }
 
         .review-interactions {
             display: flex;
-            gap: 12px;
+            gap: 10px;
             font-size: 12px;
-            color: #70757a;
-            align-items: center;
-            font-family: var(--font-body);
+            color: var(--text-muted);
         }
 
         .interaction {
-            display: flex;
+            display: inline-flex;
             align-items: center;
             gap: 6px;
-            border: 1px solid #e0e0e0;
-            padding: 4px 10px;
-            border-radius: 16px;
-            cursor: pointer;
+            border: 1px solid var(--border-light);
+            padding: 4px 12px;
+            border-radius: var(--radius-pill);
+            background: var(--bg-cream);
         }
-        
-        .interaction:hover {
-            background-color: #f8f9fa;
-        }
-        
+
         .interaction svg {
             width: 14px;
             height: 14px;
-            fill: #70757a;
+            fill: var(--text-muted);
         }
 
-        /* ====== INFO ====== */
+        /* ====== CONTACT & MAP ARCHITECTURAL SPLIT ====== */
         .info-section {
             padding: var(--section-pad);
-            background-color: var(--color-white);
+            background-color: var(--bg-cream-alt);
             position: relative;
         }
 
-        .info-section::before {
-            content: '';
-            position: absolute;
-            bottom: 0; left: 0; right: 0;
-            height: 6px;
-            background: repeating-linear-gradient(90deg, var(--color-yellow) 0 40px, var(--color-red) 40px 80px, var(--color-green) 80px 120px);
-        }
-
-        .info-grid {
+        .contact-split {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 30px;
-            margin-top: 40px;
-        }
-
-        .info-card {
-            background: var(--color-cream);
-            padding: 40px 30px;
-            border-radius: var(--radius-md);
-            text-align: center;
-            transition: var(--transition);
-            border: 2px solid transparent;
-            position: relative;
+            grid-template-columns: 0.95fr 1.25fr;
+            background: var(--bg-dark);
+            border-radius: var(--radius-lg);
             overflow: hidden;
+            box-shadow: var(--shadow-elevated);
+            border: 1px solid rgba(255, 255, 255, 0.08);
         }
 
-        .info-card::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0;
-            width: 100%; height: 5px;
-            background: linear-gradient(90deg, var(--color-red), var(--color-yellow), var(--color-green));
+        .contact-panel {
+            padding: 52px 44px;
+            color: var(--text-light);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 32px;
+            position: relative;
         }
 
-        .info-card:hover {
-            transform: translateY(-8px);
-            box-shadow: var(--shadow-md);
-            border-color: var(--color-yellow);
+        .contact-panel .section-tag {
+            color: var(--accent-gold);
+            background: var(--accent-gold-soft);
+            border-color: rgba(255, 183, 3, 0.30);
+            align-self: flex-start;
         }
 
-        .info-icon {
-            width: 66px; height: 66px;
-            background: var(--color-white);
-            border-radius: 50%;
-            display: flex; align-items: center; justify-content: center;
-            margin: 0 auto 20px;
-            color: var(--color-red);
-            box-shadow: var(--shadow-sm);
-            border: 3px solid var(--color-yellow);
-            transition: var(--transition);
-        }
-
-        .info-card:hover .info-icon {
-            transform: rotate(-8deg) scale(1.08);
-            background: var(--color-red);
-            color: var(--color-white);
-        }
-        
-        .info-icon svg { width: 28px; height: 28px; fill: currentColor; }
-
-        .info-card h3 {
+        .contact-panel .section-title {
+            color: var(--bg-white);
+            font-size: clamp(2rem, 3.4vw, 2.8rem);
             margin-bottom: 12px;
-            font-size: 1.5rem;
-            font-family: var(--font-heading);
-            color: var(--color-brown);
         }
 
-        .info-card p {
-            color: var(--color-text-muted);
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #4ADE80;
+            background: rgba(34, 197, 94, 0.12);
+            border: 1px solid rgba(34, 197, 94, 0.28);
+            padding: 6px 14px;
+            border-radius: var(--radius-pill);
+            margin-top: 8px;
+        }
+
+        .status-pill.closed {
+            color: #FCA5A5;
+            background: rgba(239, 68, 68, 0.14);
+            border-color: rgba(239, 68, 68, 0.28);
+        }
+
+        .contact-list {
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+        }
+
+        .contact-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            padding: 16px;
+            border-radius: var(--radius-sm);
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            transition: border-color 0.25s ease, background 0.25s ease;
+        }
+
+        .contact-row:hover {
+            border-color: rgba(255, 183, 3, 0.45);
+            background: rgba(255, 255, 255, 0.07);
+        }
+
+        .contact-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: rgba(255, 183, 3, 0.14);
+            color: var(--accent-gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .contact-icon svg {
+            width: 22px;
+            height: 22px;
+            fill: currentColor;
+        }
+
+        .contact-row h3 {
+            font-family: var(--font-body);
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--text-light-muted);
+            margin-bottom: 4px;
+            font-weight: 700;
+        }
+
+        .contact-row p,
+        .contact-row a {
             font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--bg-white);
+            line-height: 1.45;
+        }
+
+        .contact-row a:hover {
+            color: var(--accent-gold);
+        }
+
+        .contact-cta-row {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn-gold {
+            background: var(--accent-gold);
+            color: var(--bg-dark);
+            padding: 14px 26px;
+            font-size: 15px;
+        }
+
+        .btn-gold:hover {
+            background: #FFC633;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-glow-gold);
+        }
+
+        .map-wrapper {
+            min-height: 520px;
+            position: relative;
+            background: #1A1918;
+        }
+
+        .map-wrapper iframe {
+            width: 100%;
+            height: 100%;
+            min-height: 520px;
+            border: 0;
+            display: block;
         }
 
         /* ====== FOOTER ====== */
         .footer {
-            background-color: #1a1817;
-            color: #d4d4d4;
-            padding: 80px 0 30px;
+            background-color: var(--bg-dark);
+            color: var(--text-light-muted);
+            padding: 88px 0 34px;
             position: relative;
+            overflow: hidden;
+            border-top: 1px solid var(--border-dark);
         }
 
-        .footer::before {
-            content: '';
+        .footer-watermark {
             position: absolute;
-            top: -20px; left: 0; right: 0;
-            height: 40px;
-            background: var(--color-white);
-            clip-path: polygon(0 0, 100% 0, 100% 40%, 75% 100%, 50% 40%, 25% 100%, 0 40%);
+            bottom: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: var(--font-display);
+            font-size: clamp(5rem, 17vw, 15rem);
+            font-weight: 800;
+            color: rgba(255, 255, 255, 0.025);
+            letter-spacing: -0.04em;
+            white-space: nowrap;
+            pointer-events: none;
+            user-select: none;
+            line-height: 0.85;
         }
 
         .footer-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 40px;
-            margin-bottom: 60px;
+            grid-template-columns: 1.35fr 1fr 0.85fr;
+            gap: 48px;
+            margin-bottom: 56px;
+            position: relative;
+            z-index: 1;
         }
 
         .footer-logo-container {
-            background-color: var(--color-white);
-            padding: 12px;
-            border-radius: var(--radius-sm);
             display: inline-block;
             margin-bottom: 20px;
-            border: 3px solid var(--color-yellow);
         }
 
         .footer-logo {
-            max-width: 150px;
-            display: block;
+            max-width: 155px;
+            filter: drop-shadow(0 2px 12px rgba(255, 255, 255, 0.28));
         }
 
         .footer-desc {
             margin-bottom: 24px;
-            line-height: 1.8;
+            line-height: 1.75;
+            max-width: 360px;
+            color: var(--text-light-muted);
         }
 
         .footer-socials {
             display: flex;
-            gap: 16px;
+            gap: 12px;
         }
 
         .social-link {
-            width: 42px; height: 42px;
-            border-radius: 50%;
-            background: rgba(255,255,255,0.1);
-            display: flex; align-items: center; justify-content: center;
-            transition: var(--transition);
-            color: var(--color-white);
-            border: 1px solid rgba(255,255,255,0.15);
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.07);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.28s var(--ease);
+            color: var(--bg-white);
+            border: 1px solid rgba(255, 255, 255, 0.12);
         }
 
         .social-link:hover {
-            background: var(--color-red);
-            transform: translateY(-3px) rotate(6deg);
+            background: var(--accent-red);
+            border-color: var(--accent-red);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-glow-red);
         }
-        
+
         .social-link svg { width: 20px; height: 20px; fill: currentColor; }
 
         .footer-title {
-            color: var(--color-yellow);
-            margin-bottom: 24px;
-            font-size: 1.5rem;
-            font-family: var(--font-heading);
+            color: var(--accent-gold);
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+            font-weight: 700;
         }
 
         .footer-contact li {
@@ -837,66 +1333,153 @@
             align-items: flex-start;
             gap: 12px;
             margin-bottom: 16px;
+            color: var(--text-light);
         }
 
         .footer-contact svg {
-            width: 20px; height: 20px;
-            fill: var(--color-yellow);
+            width: 20px;
+            height: 20px;
+            fill: var(--accent-gold);
             flex-shrink: 0;
-            margin-top: 4px;
+            margin-top: 3px;
+        }
+
+        #footer-hours {
+            color: var(--text-light);
+            line-height: 1.8;
         }
 
         .footer-bottom {
             text-align: center;
-            padding-top: 30px;
-            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 28px;
+            border-top: 1px solid rgba(255, 255, 255, 0.09);
             font-size: 0.9rem;
-        }
-        
-        .footer-bottom a {
-            color: var(--color-yellow);
-            font-weight: 600;
+            color: var(--text-light-muted);
+            position: relative;
+            z-index: 1;
         }
 
-        /* Utilities */
-        .text-center { text-align: center; }
-        
-        /* Responsive */
-        @media (max-width: 992px) {
-            .hero-grid, .about-grid { grid-template-columns: 1fr; gap: 40px; }
-            .hero { padding-top: 120px; text-align: center; }
-            .hero-content { padding-right: 0; display: flex; flex-direction: column; align-items: center; }
-            .hero-subtitle { max-width: 100%; }
-            .hero-actions { justify-content: center; }
+        .footer-bottom a {
+            color: var(--accent-gold);
+            font-weight: 600;
+            transition: color 0.25s ease;
+        }
+
+        .footer-bottom a:hover { color: var(--bg-white); }
+
+        /* ====== RESPONSIVE ====== */
+        @media (max-width: 1024px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+            .hero-highlight-card {
+                justify-self: start;
+                max-width: 360px;
+            }
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 52px;
+            }
             .about-visual { order: -1; }
-            .info-grid { grid-template-columns: 1fr; }
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+                grid-auto-rows: 220px;
+            }
+            .gallery-item:nth-child(1) {
+                grid-column: span 2;
+                grid-row: span 1;
+            }
+            .gallery-item:nth-child(6),
+            .gallery-item:nth-child(9) {
+                grid-column: span 1;
+            }
+            .contact-split {
+                grid-template-columns: 1fr;
+            }
+            .map-wrapper,
+            .map-wrapper iframe {
+                min-height: 380px;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 36px;
+            }
         }
 
         @media (max-width: 768px) {
-            .navbar-toggler { display: flex; }
-            .nav-menu {
-                position: absolute; top: 100%; left: 0; width: 100%;
-                background: var(--color-white);
-                flex-direction: column; padding: 20px; gap: 20px;
-                box-shadow: var(--shadow-md);
-                clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
-                transition: clip-path 0.4s ease-in-out;
+            :root { --section-pad: 80px 0; }
+
+            .navbar {
+                top: 12px;
+                width: calc(100% - 24px);
+                border-radius: 20px;
+                padding: 10px 18px;
             }
-            .nav-menu.active { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
-            .hero-title { font-size: 2.6rem; }
-            .hero { background-attachment: scroll; }
+
+            .navbar-brand img { height: 46px; }
+
+            .navbar-toggler { display: flex; }
+
+            .nav-menu {
+                position: absolute;
+                top: calc(100% + 10px);
+                left: 0;
+                width: 100%;
+                background: rgba(14, 13, 12, 0.97);
+                backdrop-filter: blur(18px);
+                border: 1px solid rgba(255, 255, 255, 0.12);
+                border-radius: 20px;
+                flex-direction: column;
+                padding: 24px 20px;
+                gap: 20px;
+                opacity: 0;
+                transform: translateY(-10px);
+                pointer-events: none;
+                transition: all 0.3s var(--ease);
+            }
+
+            .nav-menu.active {
+                opacity: 1;
+                transform: translateY(0);
+                pointer-events: auto;
+            }
+
+            .hero {
+                padding: 128px 0 64px;
+                align-items: center;
+            }
+
+            .hero-highlight-card {
+                max-width: 100%;
+            }
+
+            .about-img { height: 240px; }
+            .about-img-wrap:nth-child(2) { margin-top: 28px; }
+            .about-pillars { grid-template-columns: 1fr; }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+                grid-auto-rows: 175px;
+                gap: 12px;
+            }
+
+            .contact-panel { padding: 36px 24px; }
+            .review-card { min-width: 300px; max-width: 300px; }
+            .reviews-slider-container::before,
+            .reviews-slider-container::after { width: 40px; }
         }
     </style>
 </head>
 <body>
 
-    <!-- Navigation -->
+    <!-- Floating Glass Navigation -->
     <nav class="navbar" id="navbar">
-        <div class="container nav-container">
-            <a href="#" class="navbar-brand">
+        <div class="nav-container">
+            <a href="#home" class="navbar-brand">
                 <img src="https://res.cloudinary.com/dzklt0a5u/image/upload/f_auto,q_auto:eco,dpr_auto,w_250/v1793638389/RamirosLOGO_ppn9lc.png" alt="Ramiro's Mexican Food Logo" id="nav-logo">
             </a>
-            
+
             <button class="navbar-toggler" id="navbar-toggler" aria-label="Toggle Navigation">
                 <span></span><span></span><span></span>
             </button>
@@ -908,7 +1491,7 @@
                 <li><a href="#reviews" class="nav-link" data-es="Reseñas" data-en="Reviews">Reviews</a></li>
                 <li><a href="#contact" class="nav-link" data-es="Contacto" data-en="Contact">Contact</a></li>
                 <li>
-                    <div class="lang-switch">
+                    <div class="lang-switch" role="group" aria-label="Language Switcher">
                         <span class="lang-btn" id="lang-es">ES</span>
                         <span class="lang-btn active" id="lang-en">EN</span>
                     </div>
@@ -917,48 +1500,97 @@
         </div>
     </nav>
 
-    <!-- Hero Section -->
+    <!-- Editorial Full-Bleed Hero -->
     <section class="hero" id="home">
         <div class="hero-overlay"></div>
         <div class="container hero-grid">
             <div class="hero-content">
-                <div class="badge">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
-                    <span data-es="Sabor 100% Auténtico" data-en="100% Authentic Flavor">100% Authentic Flavor</span>
+                <div class="hero-eyebrow">
+                    <span class="pulse-dot"></span>
+                    <span data-es="Abierto Todos los Días · 8AM – 10PM" data-en="Open Daily · 8AM – 10PM">Open Daily · 8AM – 10PM</span>
                 </div>
                 <h1 class="hero-title">
-                    <span class="brand-name" data-es="Ramiro's" data-en="Ramiro's">Ramiro's</span><br>
-                    <span style="color: var(--color-brown);" data-es="Comida Mexicana" data-en="Mexican Food">Mexican Food</span>
+                    <span class="brand-name" data-es="Ramiro's" data-en="Ramiro's">Ramiro's</span>
+                    <span class="brand-sub" data-es="Comida Mexicana" data-en="Mexican Food">Mexican Food</span>
                 </h1>
-                <p class="hero-subtitle" data-es="Disfruta de la mejor comida mexicana, burritos con tortillas de harina únicas y recetas tradicionales servidas con un trato cálido y familiar." data-en="Enjoy the best Mexican food, burritos with unique flour tortillas, and traditional recipes served with warm and family-friendly hospitality.">
-                    Enjoy the best Mexican food, burritos with unique flour tortillas, and traditional recipes served with warm and family-friendly hospitality.
+                <p class="hero-subtitle" data-es="Burritos con tortillas de harina únicas, tacos recién hechos y recetas mexicanas tradicionales servidas con el trato cálido de casa." data-en="Burritos wrapped in signature flour tortillas, freshly grilled tacos, and traditional Mexican recipes served with warm hospitality.">
+                    Burritos wrapped in signature flour tortillas, freshly grilled tacos, and traditional Mexican recipes served with warm hospitality.
                 </p>
                 <div class="hero-actions">
-                    <a href="https://ramirosmexicanfood.onlineordering.io/" target="_blank" class="btn btn-filled">
+                    <a href="https://ramirosmexicanfood.onlineordering.io/" target="_blank" rel="noopener noreferrer" class="btn btn-filled">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M11 9H9V2H7v7H5V2H3v7c0 2.12 1.66 3.86 3.75 3.97V22h2.5v-9.03C11.34 12.86 13 11.12 13 9V2h-2v7zm4-7v8h2.5v8H21V2h-6z"/></svg>
                         <span data-es="Ordenar en Línea" data-en="Order Online">Order Online</span>
                     </a>
-                    <a href="#about" class="btn btn-outline" data-es="Conócenos" data-en="Discover More">Discover More</a>
+                    <a href="#gallery" class="btn btn-outline" data-es="Ver Platillos" data-en="Explore Dishes">Explore Dishes</a>
+                </div>
+            </div>
+
+            <div class="hero-highlight-card">
+                <div class="hero-card-top">
+                    <span class="hero-rating-num">4.8</span>
+                    <div>
+                        <div class="hero-stars">
+                            <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                            <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                            <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                            <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                            <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        </div>
+                        <span class="hero-rating-label" data-es="Favorito Local en Montclair" data-en="Montclair Local Favorite">Montclair Local Favorite</span>
+                    </div>
+                </div>
+                <div class="hero-card-meta">
+                    <div class="hero-card-meta-row">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                        <span>10310 Central Ave, Montclair, CA</span>
+                    </div>
+                    <div class="hero-card-meta-row">
+                        <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                        <a href="tel:9096258033">909-625-8033</a>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <div class="zigzag-divider"></div>
+    <!-- Kinetic Marquee Ribbon -->
+    <div class="marquee-ribbon" aria-hidden="true">
+        <div class="marquee-track">
+            <div class="marquee-group">
+                <span class="marquee-item"><span data-es="Tortillas de Harina Únicas" data-en="Signature Flour Tortillas">Signature Flour Tortillas</span><span class="marquee-dot"></span></span>
+                <span class="marquee-item"><span data-es="Carne Asada al Momento" data-en="Freshly Grilled Carne Asada">Freshly Grilled Carne Asada</span><span class="marquee-dot"></span></span>
+                <span class="marquee-item"><span data-es="Desayunos Todo el Día" data-en="Breakfast Favorites">Breakfast Favorites</span><span class="marquee-dot"></span></span>
+                <span class="marquee-item"><span data-es="Porciones Generosas" data-en="Generous Portions">Generous Portions</span><span class="marquee-dot"></span></span>
+                <span class="marquee-item"><span data-es="Sabor 100% Mexicano" data-en="100% Authentic Mexican">100% Authentic Mexican</span><span class="marquee-dot"></span></span>
+            </div>
+            <div class="marquee-group">
+                <span class="marquee-item"><span data-es="Tortillas de Harina Únicas" data-en="Signature Flour Tortillas">Signature Flour Tortillas</span><span class="marquee-dot"></span></span>
+                <span class="marquee-item"><span data-es="Carne Asada al Momento" data-en="Freshly Grilled Carne Asada">Freshly Grilled Carne Asada</span><span class="marquee-dot"></span></span>
+                <span class="marquee-item"><span data-es="Desayunos Todo el Día" data-en="Breakfast Favorites">Breakfast Favorites</span><span class="marquee-dot"></span></span>
+                <span class="marquee-item"><span data-es="Porciones Generosas" data-en="Generous Portions">Generous Portions</span><span class="marquee-dot"></span></span>
+                <span class="marquee-item"><span data-es="Sabor 100% Mexicano" data-en="100% Authentic Mexican">100% Authentic Mexican</span><span class="marquee-dot"></span></span>
+            </div>
+        </div>
+    </div>
 
     <!-- About Section -->
     <section class="about-section" id="about">
         <div class="container">
             <div class="about-grid">
-                <div class="about-visual">
-                    <img src="https://res.cloudinary.com/dzklt0a5u/image/upload/f_auto,q_auto,w_600/v1793638498/unnamed_dnkptu.webp" alt="Mexican Kitchen" class="about-img" id="about-img-1">
-                    <img src="https://res.cloudinary.com/dzklt0a5u/image/upload/f_auto,q_auto,w_600/v1793638500/476184401_1159228649190550_5519963801071600177_n_p1tybv.jpg" alt="Mexican Dishes" class="about-img" id="about-img-2">
+                <div class="about-visual reveal">
+                    <div class="about-img-wrap">
+                        <img src="https://res.cloudinary.com/dzklt0a5u/image/upload/f_auto,q_auto,w_600/v1793638498/unnamed_dnkptu.webp" alt="Ramiro's Mexican Kitchen" class="about-img" id="about-img-1">
+                    </div>
+                    <div class="about-img-wrap">
+                        <img src="https://res.cloudinary.com/dzklt0a5u/image/upload/f_auto,q_auto,w_600/v1793638500/476184401_1159228649190550_5519963801071600177_n_p1tybv.jpg" alt="Authentic Mexican Dishes" class="about-img" id="about-img-2">
+                    </div>
+                    <div class="about-stamp" data-es="Recetas Caseras Auténticas" data-en="Authentic Home-Style Recipes">Authentic Home-Style Recipes</div>
                 </div>
-                <div class="about-content">
+
+                <div class="about-content reveal">
                     <span class="section-tag" id="about-subtitle" data-es="Nuestra Historia" data-en="Our Story">Our Story</span>
                     <h2 class="section-title" id="about-title" data-es="Somos Ramiro's Mexican Food" data-en="We are Ramiro's Mexican Food">We are Ramiro's Mexican Food</h2>
-                    <br><br>
-                    <p id="about-p1" data-es="En Ramiro's Mexican Food creemos que la gran comida une a las personas. Cada platillo es preparado con ingredientes de calidad, recetas mexicanas auténticas y el mismo cuidado que esperarías de una comida casera." data-en="At Ramiro's Mexican Food, we believe great food brings people together. Every meal is prepared with quality ingredients, authentic Mexican recipes, and the same care you'd expect from a home-cooked meal.">
+                    <p class="about-lead" id="about-p1" data-es="En Ramiro's Mexican Food creemos que la gran comida une a las personas. Cada platillo es preparado con ingredientes de calidad, recetas mexicanas auténticas y el mismo cuidado que esperarías de una comida casera." data-en="At Ramiro's Mexican Food, we believe great food brings people together. Every meal is prepared with quality ingredients, authentic Mexican recipes, and the same care you'd expect from a home-cooked meal.">
                         At Ramiro's Mexican Food, we believe great food brings people together. Every meal is prepared with quality ingredients, authentic Mexican recipes, and the same care you'd expect from a home-cooked meal.
                     </p>
                     <p id="about-p2" data-es="Desde los favoritos del desayuno hasta tacos, burritos y clásicos familiares, nuestro objetivo siempre ha sido simple: servir comida fresca y sabrosa con un servicio rápido y amable todos los días." data-en="From breakfast favorites to tacos, burritos, and family classics, our goal has always been simple: serve fresh, flavorful food with fast and friendly service every day.">
@@ -967,45 +1599,77 @@
                     <p id="about-p3" data-es="Ya sea que nos visites para un bocado rápido o para compartir una comida con familiares y amigos, agradecemos tu apoyo y esperamos darte la bienvenida nuevamente." data-en="Whether you're stopping by for a quick bite or sharing a meal with family and friends, we're grateful for your support and look forward to welcoming you back again.">
                         Whether you're stopping by for a quick bite or sharing a meal with family and friends, we're grateful for your support and look forward to welcoming you back again.
                     </p>
+
+                    <div class="about-pillars">
+                        <div class="pillar-item">
+                            <span class="pillar-num">100%</span>
+                            <span class="pillar-label" data-es="Ingredientes Frescos Diarios" data-en="Fresh Daily Ingredients">Fresh Daily Ingredients</span>
+                        </div>
+                        <div class="pillar-item">
+                            <span class="pillar-num">7/7</span>
+                            <span class="pillar-label" data-es="Abierto Todos los Días" data-en="Open Every Day">Open Every Day</span>
+                        </div>
+                        <div class="pillar-item">
+                            <span class="pillar-num">XL</span>
+                            <span class="pillar-label" data-es="Porciones Bien Servidas" data-en="Generous Portions">Generous Portions</span>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Gallery Section -->
-    <section class="gallery-section" id="gallery">
+    <!-- Bento Gallery Section -->
+    <section class="gallery-section grain-overlay" id="gallery">
         <div class="container">
-            <div class="section-header">
+            <div class="section-header reveal">
                 <span class="section-tag" id="gallery-subtitle" data-es="Amor al Primer Bocado" data-en="Love At First Bite">Love At First Bite</span>
                 <h2 class="section-title" id="gallery-title" data-es="Deliciosa Comida Mexicana" data-en="Delicious Mexican Food">Delicious Mexican Food</h2>
             </div>
-            <div class="gallery-grid" id="gallery-container">
-                <div class="gallery-item"><img src="https://res.cloudinary.com/dzklt0a5u/image/upload/f_auto,q_auto,w_500,c_fill/v1793638517/ramirossss_yk5i63.jpg" class="gallery-img" alt="Gallery Food" loading="lazy"></div>
-                <div class="gallery-item"><img src="https://res.cloudinary.com/dzklt0a5u/image/upload/f_auto,q_auto,w_500,c_fill/v1793638519/ef15a349-7495-4db2-8e19-f2406eb8177b_ohu2tg.jpg" class="gallery-img" alt="Gallery Food" loading="lazy"></div>
-                <div class="gallery-item"><img src="https://res.cloudinary.com/dzklt0a5u/image/upload/f_auto,q_auto,w_500,c_fill/v1793638519/c12034de-e791-4c98-9242-9fd7d722913b_j4axhy.jpg" class="gallery-img" alt="Gallery Food" loading="lazy"></div>
-                <div class="gallery-item"><img src="https://res.cloudinary.com/dzklt0a5u/image/upload/f_auto,q_auto,w_500,c_fill/v1793638520/c6f9633c-ec31-4508-bef5-b6753f75317e_izqavf.jpg" class="gallery-img" alt="Gallery Food" loading="lazy"></div>
-                <div class="gallery-item"><img src="https://res.cloudinary.com/dzklt0a5u/image/upload/f_auto,q_auto,w_500,c_fill/v1793638521/bfb1684c-115e-4e7f-8473-ea4ce7c1d974_lo66wk.jpg" class="gallery-img" alt="Gallery Food" loading="lazy"></div>
-                <div class="gallery-item"><img src="https://res.cloudinary.com/dzklt0a5u/image/upload/f_auto,q_auto,w_500,c_fill/v1793638521/bcf0d32e-a2b3-440b-ae40-9cda474c7645_tx1kfw.jpg" class="gallery-img" alt="Gallery Food" loading="lazy"></div>
-                <div class="gallery-item"><img src="https://res.cloudinary.com/dzklt0a5u/image/upload/f_auto,q_auto,w_500,c_fill/v1793638522/be6f893d-d030-4201-a7c6-aed6c541d119_jvema5.jpg" class="gallery-img" alt="Gallery Food" loading="lazy"></div>
-                <div class="gallery-item"><img src="https://res.cloudinary.com/dzklt0a5u/image/upload/f_auto,q_auto,w_500,c_fill/v1793638522/2508f5ef-8675-4a2e-8b9b-ca7653cd0f4c_q5rmqb.jpg" class="gallery-img" alt="Gallery Food" loading="lazy"></div>
-                <div class="gallery-item"><img src="https://res.cloudinary.com/dzklt0a5u/image/upload/f_auto,q_auto,w_500,c_fill/v1793638523/447a785c-68fc-45ff-9291-f3cb2d9c6d95_lainri.jpg" class="gallery-img" alt="Gallery Food" loading="lazy"></div>
-                <div class="gallery-item"><img src="https://res.cloudinary.com/dzklt0a5u/image/upload/f_auto,q_auto,w_500,c_fill/v1793638524/21a6ebea-549d-4bee-80f5-6e9a8fc649e8_1_otp64o.jpg" class="gallery-img" alt="Gallery Food" loading="lazy"></div>
+
+            <div class="gallery-grid reveal" id="gallery-container">
+                <div class="gallery-item"><img src="https://res.cloudinary.com/dzklt0a5u/image/upload/f_auto,q_auto,w_900,c_fill/v1793638517/ramirossss_yk5i63.jpg" class="gallery-img" alt="Ramiro's Mexican Food Dish 1" loading="lazy"></div>
+                <div class="gallery-item"><img src="https://res.cloudinary.com/dzklt0a5u/image/upload/f_auto,q_auto,w_600,c_fill/v1793638519/ef15a349-7495-4db2-8e19-f2406eb8177b_ohu2tg.jpg" class="gallery-img" alt="Ramiro's Mexican Food Dish 2" loading="lazy"></div>
+                <div class="gallery-item"><img src="https://res.cloudinary.com/dzklt0a5u/image/upload/f_auto,q_auto,w_600,c_fill/v1793638519/c12034de-e791-4c98-9242-9fd7d722913b_j4axhy.jpg" class="gallery-img" alt="Ramiro's Mexican Food Dish 3" loading="lazy"></div>
+                <div class="gallery-item"><img src="https://res.cloudinary.com/dzklt0a5u/image/upload/f_auto,q_auto,w_600,c_fill/v1793638520/c6f9633c-ec31-4508-bef5-b6753f75317e_izqavf.jpg" class="gallery-img" alt="Ramiro's Mexican Food Dish 4" loading="lazy"></div>
+                <div class="gallery-item"><img src="https://res.cloudinary.com/dzklt0a5u/image/upload/f_auto,q_auto,w_600,c_fill/v1793638521/bfb1684c-115e-4e7f-8473-ea4ce7c1d974_lo66wk.jpg" class="gallery-img" alt="Ramiro's Mexican Food Dish 5" loading="lazy"></div>
+                <div class="gallery-item"><img src="https://res.cloudinary.com/dzklt0a5u/image/upload/f_auto,q_auto,w_800,c_fill/v1793638521/bcf0d32e-a2b3-440b-ae40-9cda474c7645_tx1kfw.jpg" class="gallery-img" alt="Ramiro's Mexican Food Dish 6" loading="lazy"></div>
+                <div class="gallery-item"><img src="https://res.cloudinary.com/dzklt0a5u/image/upload/f_auto,q_auto,w_600,c_fill/v1793638522/be6f893d-d030-4201-a7c6-aed6c541d119_jvema5.jpg" class="gallery-img" alt="Ramiro's Mexican Food Dish 7" loading="lazy"></div>
+                <div class="gallery-item"><img src="https://res.cloudinary.com/dzklt0a5u/image/upload/f_auto,q_auto,w_600,c_fill/v1793638522/2508f5ef-8675-4a2e-8b9b-ca7653cd0f4c_q5rmqb.jpg" class="gallery-img" alt="Ramiro's Mexican Food Dish 8" loading="lazy"></div>
+                <div class="gallery-item"><img src="https://res.cloudinary.com/dzklt0a5u/image/upload/f_auto,q_auto,w_800,c_fill/v1793638523/447a785c-68fc-45ff-9291-f3cb2d9c6d95_lainri.jpg" class="gallery-img" alt="Ramiro's Mexican Food Dish 9" loading="lazy"></div>
+                <div class="gallery-item"><img src="https://res.cloudinary.com/dzklt0a5u/image/upload/f_auto,q_auto,w_600,c_fill/v1793638524/21a6ebea-549d-4bee-80f5-6e9a8fc649e8_1_otp64o.jpg" class="gallery-img" alt="Ramiro's Mexican Food Dish 10" loading="lazy"></div>
             </div>
         </div>
     </section>
 
-    <!-- Reviews Section with Infinite Carousel -->
+    <!-- Lightbox Modal -->
+    <div class="lightbox" id="lightbox" aria-hidden="true">
+        <button class="lightbox-btn lightbox-close" id="lightbox-close" aria-label="Close">&times;</button>
+        <button class="lightbox-btn lightbox-prev" id="lightbox-prev" aria-label="Previous">&#8249;</button>
+        <img src="" alt="Expanded Dish Photo" class="lightbox-img" id="lightbox-img">
+        <button class="lightbox-btn lightbox-next" id="lightbox-next" aria-label="Next">&#8250;</button>
+    </div>
+
+    <!-- Reviews Section -->
     <section class="reviews-section" id="reviews">
         <div class="container">
-            <div class="section-header">
-                <span class="section-tag" data-es="Testimonios" data-en="Testimonials">Testimonials</span>
-                <h2 class="section-title" data-es="Lo Que Dicen Nuestros Clientes" data-en="What Our Customers Say">What Our Customers Say</h2>
+            <div class="reviews-header-bar reveal">
+                <div class="section-header">
+                    <span class="section-tag" data-es="Testimonios Reales" data-en="Real Testimonials">Real Testimonials</span>
+                    <h2 class="section-title" data-es="Lo Que Dicen Nuestros Clientes" data-en="What Our Customers Say">What Our Customers Say</h2>
+                </div>
+                <div class="google-summary-pill">
+                    <svg class="g-logo" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+                    <div>
+                        <div class="google-summary-score">Google Reviews</div>
+                        <div class="google-summary-sub" data-es="Opiniones verificadas de clientes" data-en="Verified customer reviews">Verified customer reviews</div>
+                    </div>
+                </div>
             </div>
         </div>
-            
+
         <div class="reviews-slider-container">
             <div class="reviews-track" id="reviews-track">
-                
                 <!-- Review 1 -->
                 <div class="review-card">
                     <div class="review-header">
@@ -1024,7 +1688,7 @@
                         <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
                     </div>
                     <p class="review-text" data-es="Es un lugar que brinda alimentos exquisitos, me encanta, es comida mexicana con sabor único, burritos con tortillas de harina únicas en sabor. ¡Felicidades por la amabilidad, atención, sabor y buen precio! ¡Bendiciones a los nuevos dueños y por supuesto a todos sus comensales! ¡Buen provecho!" data-en="It is a place that offers exquisite food, I love it, it is Mexican food with a unique flavor, burritos with flour tortillas unique in flavor. Congratulations on the kindness, attention, flavor and good price! Blessings to the new owners and of course to all their diners! Enjoy!">
-                        Es un lugar que brinda alimentos exquisitos, me encanta, es comida mexicana con sabor único, burritos con tortillas de harina únicas en sabor. ¡Felicidades por la amabilidad, atención, sabor y buen precio! ¡Bendiciones a los nuevos dueños y por supuesto a todos sus comensales! ¡Buen provecho!
+                        It is a place that offers exquisite food, I love it, it is Mexican food with a unique flavor, burritos with flour tortillas unique in flavor. Congratulations on the kindness, attention, flavor and good price! Blessings to the new owners and of course to all their diners! Enjoy!
                     </p>
                     <div class="review-interactions">
                         <span class="interaction">
@@ -1052,7 +1716,7 @@
                         <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
                     </div>
                     <p class="review-text" data-es="Excelente servicio, el personal muy amable y su comida está muy buena." data-en="Excellent service, very friendly staff and their food is very good.">
-                        Excelente servicio, el personal muy amable y su comida está muy buena.
+                        Excellent service, very friendly staff and their food is very good.
                     </p>
                 </div>
 
@@ -1074,7 +1738,7 @@
                         <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
                     </div>
                     <p class="review-text" data-es="Muy rica comida y el servicio de la cajera de la tarde es excelente, fue muy amable y servicial, grata experiencia." data-en="Very tasty food and the service from the afternoon cashier is excellent, she was very friendly and helpful, pleasant experience.">
-                        Muy rica comida y el servicio de la cajera de la tarde es excelente, fue muy amable y servicial, grata experiencia.
+                        Very tasty food and the service from the afternoon cashier is excellent, she was very friendly and helpful, pleasant experience.
                     </p>
                     <div class="review-interactions">
                         <span class="interaction">
@@ -1101,8 +1765,8 @@
                         <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
                         <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
                     </div>
-                    <p class="review-text" data-es="Muy rica comida y súper generosos, o sea, no están pobres las órdenes en carnes 👍😋" data-en="Very tasty food and super generous, meaning the meat portions are not poor 👍😋">
-                        Muy rica comida y súper generosos, o sea, no están pobres las órdenes en carnes 👍😋
+                    <p class="review-text" data-es="Muy rica comida y súper generosos, o sea, no están pobres las órdenes en carnes." data-en="Very tasty food and super generous, meaning the meat portions are never skimpy.">
+                        Very tasty food and super generous, meaning the meat portions are never skimpy.
                     </p>
                 </div>
 
@@ -1121,11 +1785,10 @@
                         <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
                         <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
                         <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-                        <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
                         <svg viewBox="0 0 24 24"><path fill="#e0e0e0" d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
                     </div>
-                    <p class="review-text" data-es="Buenos tacos, nomás la carne asada estaba muy dura, pero lo demás muy bueno." data-en="Good tacos, just the carne asada was very tough, but everything else was very good.">
-                        Buenos tacos, nomás la carne asada estaba muy dura, pero lo demás muy bueno.
+                    <p class="review-text" data-es="Buenos tacos, nomás la carne asada estaba muy dura, pero lo demás muy bueno." data-en="Good tacos, just the carne asada was a bit tough, but everything else was very good.">
+                        Good tacos, just the carne asada was a bit tough, but everything else was very good.
                     </p>
                 </div>
 
@@ -1147,7 +1810,7 @@
                         <svg viewBox="0 0 24 24"><path fill="#e0e0e0" d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
                     </div>
                     <p class="review-text" data-es="Los tacos están buenos, la carne asada estaba regular, pero todo lo demás muy bien." data-en="The tacos are good, the carne asada was regular, but everything else is very good.">
-                        Los tacos están buenos, la carne asada estaba regular, pero todo lo demás muy bien.
+                        The tacos are good, the carne asada was regular, but everything else is very good.
                     </p>
                 </div>
 
@@ -1169,7 +1832,7 @@
                         <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
                     </div>
                     <p class="review-text" data-es="Por ser la primera vez de pasar a comer, me gustaron los burritos, la especial que tienen en Ramiro's Mexican Food." data-en="Being my first time stopping to eat, I liked the burritos, the special they have at Ramiro's Mexican Food.">
-                        Por ser la primera vez de pasar a comer, me gustaron los burritos, la especial que tienen en Ramiro's Mexican Food.
+                        Being my first time stopping to eat, I liked the burritos, the special they have at Ramiro's Mexican Food.
                     </p>
                     <div class="review-interactions">
                         <span class="interaction">
@@ -1178,7 +1841,7 @@
                         </span>
                     </div>
                 </div>
-                
+
                 <!-- Review 8 -->
                 <div class="review-card">
                     <div class="review-header">
@@ -1196,8 +1859,8 @@
                         <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
                         <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
                     </div>
-                    <p class="review-text" data-es="Los burritos de pollo con queso y de asada con pico de gallo, lo mejor. Tienen que probarlos. 😋" data-en="The chicken burritos with cheese and asada with pico de gallo, the best. You have to try them. 😋">
-                        Los burritos de pollo con queso y de asada con pico de gallo, lo mejor. Tienen que probarlos. 😋
+                    <p class="review-text" data-es="Los burritos de pollo con queso y de asada con pico de gallo, lo mejor. Tienen que probarlos." data-en="The chicken burritos with cheese and asada with pico de gallo are the best. You have to try them.">
+                        The chicken burritos with cheese and asada with pico de gallo are the best. You have to try them.
                     </p>
                     <div class="review-interactions">
                         <span class="interaction">
@@ -1206,61 +1869,89 @@
                         </span>
                     </div>
                 </div>
-
             </div>
         </div>
     </section>
 
-    <!-- Info Section -->
+    <!-- Contact & Map Architectural Split -->
     <section class="info-section" id="contact">
         <div class="container">
-            <div class="section-header">
-                <span class="section-tag" id="info-subtitle" data-es="Visítanos" data-en="Visit Us">Visit Us</span>
-                <h2 class="section-title" id="info-title" data-es="Información" data-en="Information">Information</h2>
-            </div>
-            <div class="info-grid">
-                <div class="info-card">
-                    <div class="info-icon">
-                        <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+            <div class="contact-split reveal">
+                <div class="contact-panel">
+                    <div>
+                        <span class="section-tag" id="info-subtitle" data-es="Visítanos" data-en="Visit Us">Visit Us</span>
+                        <h2 class="section-title" id="info-title" data-es="Encuéntranos en Montclair" data-en="Find Us in Montclair">Find Us in Montclair</h2>
+                        <div class="status-pill" id="live-status">
+                            <span class="pulse-dot"></span>
+                            <span id="live-status-text" data-es="Abierto Ahora · Hasta las 10PM" data-en="Open Now · Until 10PM">Open Now · Until 10PM</span>
+                        </div>
                     </div>
-                    <h3 data-es="Horarios" data-en="Opening Hours">Opening Hours</h3>
-                    <p id="info-hours" data-es="Lunes - Domingo<br>8AM - 10PM" data-en="Monday - Sunday<br>8AM - 10PM">Monday - Sunday<br>8AM - 10PM</p>
-                </div>
-                <div class="info-card">
-                    <div class="info-icon">
-                        <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+
+                    <div class="contact-list">
+                        <div class="contact-row">
+                            <div class="contact-icon">
+                                <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+                            </div>
+                            <div>
+                                <h3 data-es="Horarios" data-en="Opening Hours">Opening Hours</h3>
+                                <p id="info-hours" data-es="Lunes - Domingo<br>8AM - 10PM" data-en="Monday - Sunday<br>8AM - 10PM">Monday - Sunday<br>8AM - 10PM</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-row">
+                            <div class="contact-icon">
+                                <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                            </div>
+                            <div>
+                                <h3 data-es="Teléfono" data-en="Phone">Phone</h3>
+                                <a href="tel:9096258033" id="info-phone">909-625-8033</a>
+                            </div>
+                        </div>
+
+                        <div class="contact-row">
+                            <div class="contact-icon">
+                                <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                            </div>
+                            <div>
+                                <h3 data-es="Dirección" data-en="Address">Address</h3>
+                                <p id="info-address">10310 Central Ave, Montclair, CA 91763</p>
+                            </div>
+                        </div>
                     </div>
-                    <h3 data-es="Teléfono" data-en="Phone">Phone</h3>
-                    <p id="info-phone">909-625-8033</p>
-                </div>
-                <div class="info-card">
-                    <div class="info-icon">
-                        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+
+                    <div class="contact-cta-row">
+                        <a href="https://maps.google.com/?q=10310+Central+Ave,+Montclair,+CA+91763" target="_blank" rel="noopener noreferrer" class="btn btn-gold">
+                            <span data-es="Cómo Llegar" data-en="Get Directions">Get Directions</span>
+                        </a>
+                        <a href="tel:9096258033" class="btn btn-outline">
+                            <span data-es="Llamar Ahora" data-en="Call Now">Call Now</span>
+                        </a>
                     </div>
-                    <h3 data-es="Dirección" data-en="Address">Address</h3>
-                    <p id="info-address">10310 Central Ave, Montclair, CA 91763</p>
                 </div>
-            </div>
-            
-            <div style="margin-top: 60px; border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-sm); border: 4px solid var(--color-white);">
-                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3305.020473215277!2d-117.69176332467332!3d34.06894081686708!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80c3346d790d9657%3A0xe536d5a153860bb4!2s10310%20Central%20Ave%2C%20Montclair%2C%20CA%2091763%2C%20EE.%20UU.!5e0!3m2!1ses-419!2smx!4v1700000000000!5m2!1ses-419!2smx" width="100%" height="400" style="border:0; display: block;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+
+                <div class="map-wrapper">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3305.020473215277!2d-117.69176332467332!3d34.06894081686708!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80c3346d790d9657%3A0xe536d5a153860bb4!2s10310%20Central%20Ave%2C%20Montclair%2C%20CA%2091763%2C%20EE.%20UU.!5e0!3m2!1ses-419!2smx!4v1700000000000!5m2!1ses-419!2smx" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Ramiro's Mexican Food Map"></iframe>
+                </div>
             </div>
         </div>
     </section>
 
     <!-- Footer -->
     <footer class="footer">
+        <div class="footer-watermark" aria-hidden="true">RAMIRO'S</div>
         <div class="container">
             <div class="footer-grid">
                 <div>
                     <div class="footer-logo-container">
-                        <img src="https://res.cloudinary.com/dzklt0a5u/image/upload/f_auto,q_auto:eco,dpr_auto,w_250/v1793638389/RamirosLOGO_ppn9lc.png" alt="Logo Footer" class="footer-logo" id="footer-logo">
+                        <img src="https://res.cloudinary.com/dzklt0a5u/image/upload/f_auto,q_auto:eco,dpr_auto,w_250/v1793638389/RamirosLOGO_ppn9lc.png" alt="Ramiro's Mexican Food Footer Logo" class="footer-logo" id="footer-logo">
                     </div>
                     <p class="footer-desc" data-es="Tradición mexicana en cada platillo. Servimos con amor, ingredientes frescos y recetas auténticas." data-en="Mexican tradition in every dish. We serve with love, fresh ingredients and authentic recipes.">
                         Mexican tradition in every dish. We serve with love, fresh ingredients and authentic recipes.
                     </p>
                     <div class="footer-socials" id="social-icons">
-                        <a href="https://www.facebook.com/profile.php?id=100094364102878" target="_blank" rel="noopener noreferrer" class="social-link"><svg viewBox="0 0 24 24"><path d="M12 2.04C6.5 2.04 2 6.53 2 12.06C2 17.06 5.66 21.21 10.44 21.96V14.96H7.9V12.06H10.44V9.85C10.44 7.34 11.93 5.96 14.22 5.96C15.31 5.96 16.45 6.15 16.45 6.15V8.62H15.19C13.95 8.62 13.56 9.39 13.56 10.18V12.06H16.34L15.89 14.96H13.56V21.96A10 10 0 0 0 22 12.06C22 6.53 17.5 2.04 12 2.04Z"/></svg></a>
+                        <a href="https://www.facebook.com/profile.php?id=100094364102878" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Facebook">
+                            <svg viewBox="0 0 24 24"><path d="M12 2.04C6.5 2.04 2 6.53 2 12.06C2 17.06 5.66 21.21 10.44 21.96V14.96H7.9V12.06H10.44V9.85C10.44 7.34 11.93 5.96 14.22 5.96C15.31 5.96 16.45 6.15 16.45 6.15V8.62H15.19C13.95 8.62 13.56 9.39 13.56 10.18V12.06H16.34L15.89 14.96H13.56V21.96A10 10 0 0 0 22 12.06C22 6.53 17.5 2.04 12 2.04Z"/></svg>
+                        </a>
                     </div>
                 </div>
                 <div>
@@ -1272,7 +1963,7 @@
                         </li>
                         <li>
                             <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
-                            <span id="footer-phone">909-625-8033</span>
+                            <a href="tel:9096258033" id="footer-phone">909-625-8033</a>
                         </li>
                     </ul>
                 </div>
@@ -1281,7 +1972,7 @@
                     <p id="footer-hours" data-es="Lunes - Domingo<br>8AM - 10PM" data-en="Monday - Sunday<br>8AM - 10PM">Monday - Sunday<br>8AM - 10PM</p>
                 </div>
             </div>
-            
+
             <div class="footer-bottom">
                 &copy; 2015-<span id="dynamic-year"></span> Powered by <a href="https://menutech.xyz" target="_blank" rel="noopener noreferrer">Menutech</a>. <span data-es="Todos los derechos reservados." data-en="All Rights Reserved.">All Rights Reserved.</span>
             </div>
@@ -1289,16 +1980,106 @@
     </footer>
 
     <script>
-        /* === DYNAMIC YEAR SCRIPT === */
+        /* === DYNAMIC YEAR === */
         document.getElementById('dynamic-year').textContent = new Date().getFullYear();
+
+        /* === NAVBAR SCROLL EFFECT === */
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            navbar.classList.toggle('scrolled', window.scrollY > 40);
+        });
+
+        /* === LIVE OPEN/CLOSED INDICATOR (CALIFORNIA TIME) === */
+        function updateLiveStatus() {
+            const statusPill = document.getElementById('live-status');
+            const statusText = document.getElementById('live-status-text');
+            if (!statusPill || !statusText) return;
+
+            const nowCA = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Los_Angeles' }));
+            const hour = nowCA.getHours();
+            const isOpen = hour >= 8 && hour < 22;
+
+            if (isOpen) {
+                statusPill.classList.remove('closed');
+                statusText.setAttribute('data-en', 'Open Now · Until 10PM');
+                statusText.setAttribute('data-es', 'Abierto Ahora · Hasta las 10PM');
+            } else {
+                statusPill.classList.add('closed');
+                statusText.setAttribute('data-en', 'Closed Now · Opens at 8AM');
+                statusText.setAttribute('data-es', 'Cerrado Ahora · Abre a las 8AM');
+            }
+            statusText.textContent = statusText.getAttribute(`data-${currentLang}`);
+        }
+
+        /* === SCROLL REVEAL === */
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
         /* === CLONE REVIEWS FOR INFINITE CAROUSEL === */
         document.addEventListener('DOMContentLoaded', () => {
             const track = document.getElementById('reviews-track');
             if (track) {
-                const content = track.innerHTML;
-                track.innerHTML = content + content;
+                track.innerHTML = track.innerHTML + track.innerHTML;
             }
+            initGalleryLightbox();
+            updateLiveStatus();
+            if (window.MENU_TECH_STATE) updateUI(window.MENU_TECH_STATE);
+        });
+
+        /* === GALLERY LIGHTBOX === */
+        let galleryImages = [];
+        let currentImageIndex = 0;
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+
+        function initGalleryLightbox() {
+            const items = document.querySelectorAll('#gallery-container .gallery-item img');
+            galleryImages = Array.from(items).map(img => img.src);
+            items.forEach((img, index) => {
+                img.parentElement.onclick = () => openLightbox(index);
+            });
+        }
+
+        function openLightbox(index) {
+            if (!galleryImages.length) return;
+            currentImageIndex = index;
+            lightboxImg.src = galleryImages[currentImageIndex];
+            lightbox.classList.add('open');
+            lightbox.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            lightbox.classList.remove('open');
+            lightbox.setAttribute('aria-hidden', 'true');
+            document.body.style.overflow = '';
+        }
+
+        function stepLightbox(dir) {
+            if (!galleryImages.length) return;
+            currentImageIndex = (currentImageIndex + dir + galleryImages.length) % galleryImages.length;
+            lightboxImg.src = galleryImages[currentImageIndex];
+        }
+
+        document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+        document.getElementById('lightbox-prev').addEventListener('click', () => stepLightbox(-1));
+        document.getElementById('lightbox-next').addEventListener('click', () => stepLightbox(1));
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) closeLightbox();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (!lightbox.classList.contains('open')) return;
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowLeft') stepLightbox(-1);
+            if (e.key === 'ArrowRight') stepLightbox(1);
         });
 
         /* === CLOUDINARY OPTIMIZER === */
@@ -1321,7 +2102,7 @@
             if (options.width) transformations.push(`w_${options.width}`);
             if (options.height) transformations.push(`h_${options.height}`);
             if (options.crop) transformations.push(`c_${options.crop}`);
-            
+
             return `${parts[0]}/upload/${transformations.join(',')}/${cleanPath}${hash ? '#' + hash : ''}`;
         };
 
@@ -1330,34 +2111,23 @@
 
         function applyLanguage(lang) {
             currentLang = lang;
-            
+            document.documentElement.lang = lang;
+
             document.querySelectorAll('[data-es]').forEach(el => {
                 const translated = el.getAttribute(`data-${lang}`);
                 if (translated === null) return;
                 if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
                     el.placeholder = translated;
-                } else if (el.children.length === 0) {
-                    el.innerHTML = translated;
                 } else {
-                    // Preserve nested elements like <br> and SVG
-                    if (el.tagName === 'P' || el.tagName === 'SPAN' || el.tagName === 'H1' || el.tagName === 'H2' || el.tagName === 'H3' || el.tagName === 'H4') {
-                        el.innerHTML = translated;
-                    } else {
-                        el.innerHTML = translated;
-                    }
+                    el.innerHTML = translated;
                 }
             });
 
             const esBtn = document.getElementById('lang-es');
             const enBtn = document.getElementById('lang-en');
             if (esBtn && enBtn) {
-                if (lang === 'es') {
-                    esBtn.classList.add('active');
-                    enBtn.classList.remove('active');
-                } else {
-                    enBtn.classList.add('active');
-                    esBtn.classList.remove('active');
-                }
+                esBtn.classList.toggle('active', lang === 'es');
+                enBtn.classList.toggle('active', lang === 'en');
             }
         }
 
@@ -1387,24 +2157,31 @@
 
             if (data.info) {
                 const fixText = t => (t || '').replace(/\n/g, '<br>');
-                
-                if(document.getElementById('info-hours')) document.getElementById('info-hours').innerHTML = fixText(data.info.hours);
-                if(document.getElementById('info-phone')) document.getElementById('info-phone').textContent = data.info.phone || '';
-                if(document.getElementById('info-address')) document.getElementById('info-address').textContent = data.info.address || '';
-                
-                if(document.getElementById('footer-hours')) document.getElementById('footer-hours').innerHTML = fixText(data.info.hours);
-                if(document.getElementById('footer-phone')) document.getElementById('footer-phone').textContent = data.info.phone || '';
-                if(document.getElementById('footer-address')) document.getElementById('footer-address').textContent = data.info.address || '';
+
+                if (document.getElementById('info-hours')) document.getElementById('info-hours').innerHTML = fixText(data.info.hours);
+                if (document.getElementById('info-phone')) {
+                    document.getElementById('info-phone').textContent = data.info.phone || '';
+                    document.getElementById('info-phone').href = `tel:${(data.info.phone || '').replace(/[^0-9+]/g, '')}`;
+                }
+                if (document.getElementById('info-address')) document.getElementById('info-address').textContent = data.info.address || '';
+
+                if (document.getElementById('footer-hours')) document.getElementById('footer-hours').innerHTML = fixText(data.info.hours);
+                if (document.getElementById('footer-phone')) {
+                    document.getElementById('footer-phone').textContent = data.info.phone || '';
+                    document.getElementById('footer-phone').href = `tel:${(data.info.phone || '').replace(/[^0-9+]/g, '')}`;
+                }
+                if (document.getElementById('footer-address')) document.getElementById('footer-address').textContent = data.info.address || '';
             }
 
             if (data.gallery && data.gallery.length > 0) {
                 const container = document.getElementById('gallery-container');
                 if (container) {
-                    container.innerHTML = data.gallery.map(img => `
+                    container.innerHTML = data.gallery.map((img, i) => `
                         <div class="gallery-item">
-                            <img src="${optimizeCloudinaryUrl(img, { width: 500, height: 500, crop: 'fill' })}" class="gallery-img" loading="lazy" alt="Gallery Food">
+                            <img src="${optimizeCloudinaryUrl(img, { width: i === 0 ? 900 : 600, crop: 'fill' })}" class="gallery-img" loading="lazy" alt="Gallery Food">
                         </div>
                     `).join('');
+                    initGalleryLightbox();
                 }
             }
 
@@ -1414,29 +2191,29 @@
                     const el = document.getElementById(id);
                     if (el && segments[index]) {
                         el.setAttribute('data-en', segments[index]);
-                        if(currentLang === 'en') el.textContent = segments[index];
+                        if (currentLang === 'en') el.textContent = segments[index];
                     }
                 });
             }
         }
 
         window.addEventListener('message', (event) => {
-            if (event.data.type === 'UPDATE_CONTENT') {
+            if (event.data && event.data.type === 'UPDATE_CONTENT') {
                 updateUI(event.data.data);
             }
         });
 
-        /* === UI INTERACTIONS === */
+        /* === MOBILE MENU === */
         const navbarToggler = document.getElementById('navbar-toggler');
         const navMenu = document.getElementById('nav-menu');
-        
+
         navbarToggler.addEventListener('click', () => {
             navMenu.classList.toggle('active');
             const spans = navbarToggler.querySelectorAll('span');
             if (navMenu.classList.contains('active')) {
-                spans[0].style.transform = 'rotate(45deg) translate(5px, 6px)';
+                spans[0].style.transform = 'rotate(45deg) translate(5px, 5px)';
                 spans[1].style.opacity = '0';
-                spans[2].style.transform = 'rotate(-45deg) translate(5px, -6px)';
+                spans[2].style.transform = 'rotate(-45deg) translate(5px, -5px)';
             } else {
                 spans[0].style.transform = 'none';
                 spans[1].style.opacity = '1';
@@ -1446,16 +2223,11 @@
 
         document.querySelectorAll('.nav-link').forEach(link => {
             link.addEventListener('click', () => {
-                if(window.innerWidth <= 768) {
+                if (window.innerWidth <= 768 && navMenu.classList.contains('active')) {
                     navbarToggler.click();
                 }
             });
         });
-
-        document.addEventListener('DOMContentLoaded', () => {
-            if (window.MENU_TECH_STATE) updateUI(window.MENU_TECH_STATE);
-        });
-
     </script>
 </body>
 </html>
